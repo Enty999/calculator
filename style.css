@@ -1,0 +1,204 @@
+:root {
+  --bg-gradient: radial-gradient(circle at center, #2d3748 0%, #1a202c 100%);
+  --calc-body-bg: linear-gradient(145deg, #2a2d32, #1f2125);
+  --calc-border: #3a3f47;
+  --lcd-bg: linear-gradient(180deg, #99aa8c 0%, #859679 100%);
+  --lcd-text: #121d0f;
+  --num-btn-bg: linear-gradient(180deg, #3d434d 0%, #2c3138 100%);
+  --func-btn-bg: linear-gradient(180deg, #d9534f 0%, #c9302c 100%);
+  --op-btn-bg: linear-gradient(180deg, #4b5563 0%, #374151 100%);
+  --equals-btn-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Reset cơ bản */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  user-select: none;
+}
+
+/* Thân máy tính cầm tay (Pocket Calculator Case) */
+.calculator-body {
+  background: var(--calc-body-bg);
+  border: 2px solid var(--calc-border);
+  border-radius: 28px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  padding: 24px 20px 28px;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Đầu máy tính (Logo & Pin năng lượng mặt trời) */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.brand-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  font-family: sans-serif;
+  text-transform: uppercase;
+}
+
+/* Pin năng lượng mặt trời mô phỏng */
+.solar-panel {
+  display: flex;
+  gap: 3px;
+  background: #111;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.solar-cell {
+  width: 12px;
+  height: 16px;
+  background: linear-gradient(180deg, #4a2810 0%, #2b1405 100%);
+  border-radius: 1px;
+}
+
+/* Màn hình hiển thị LCD kiểu cổ điển/hiện đại */
+.lcd-screen {
+  background: var(--lcd-bg);
+  border: 4px solid #1a1c1e;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 80px;
+  font-family: "Share Tech Mono", monospace;
+  color: var(--lcd-text);
+  text-align: right;
+  overflow: hidden;
+}
+
+.history-display {
+  font-size: 14px;
+  height: 18px;
+  opacity: 0.75;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-display {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  word-break: break-all;
+  line-height: 1.1;
+}
+
+.main-display.error {
+  color: #8b0000;
+  font-size: 20px;
+}
+
+/* Bàn phím nút bấm 3D */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Nút bấm tổng quát */
+.btn {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: all 0.08s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #141618, 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active,
+.btn.active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #141618, 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Nút phím số (0-9, .) */
+.btn-num {
+  background: var(--num-btn-bg);
+  color: #ffffff;
+}
+
+.btn-num:hover {
+  background: linear-gradient(180deg, #484f5b 0%, #353b43 100%);
+}
+
+/* Nút chức năng (AC, DEL, ±) */
+.btn-func {
+  background: var(--func-btn-bg);
+  color: #ffffff;
+}
+
+.btn-func:hover {
+  background: linear-gradient(180deg, #e2625e 0%, #d43f3a 100%);
+}
+
+/* Nút phép tính (+, -, ×, ÷, %) */
+.btn-op {
+  background: var(--op-btn-bg);
+  color: #60a5fa;
+  font-size: 20px;
+}
+
+.btn-op:hover {
+  background: linear-gradient(180deg, #586475 0%, #434e5e 100%);
+}
+
+/* Nút Bằng (=) */
+.btn-equals {
+  background: var(--equals-btn-bg);
+  color: #ffffff;
+  font-size: 22px;
+  box-shadow: 0 4px 0 #153e9b, 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-equals:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.btn-equals:active,
+.btn-equals.active {
+  box-shadow: 0 1px 0 #153e9b, 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+
